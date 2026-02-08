@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abolfazl Ghasemi - Personal Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background: linear-gradient(135deg, #0c1445 0%, #1e3a5f 50%, #2d5a7b 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Abstract blob shapes */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: 50%;
+            right: -80px;
+            animation-delay: -2s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #4facfe 0%, #00c6fb 100%);
+            bottom: -50px;
+            left: 30%;
+            animation-delay: -4s;
+        }
+
+        .blob-4 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            top: 20%;
+            left: 20%;
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            position: relative;
+            width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 0 40px rgba(255, 255, 255, 0.05) inset;
+            padding: 32px;
+            z-index: 10;
+        }
+
+        /* Card content layout */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .globe-icon {
+            font-size: 24px;
+            opacity: 0.9;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .card-body {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        /* Profile Photo */
+        .profile-photo {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-photo .dotted-border {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px dashed rgba(79, 172, 254, 0.6);
+            box-shadow: 
+                0 0 20px rgba(79, 172, 254, 0.3),
+                0 0 40px rgba(79, 172, 254, 0.1);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Contact Icons */
+        .contact-icons {
+            display: flex;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .contact-icon:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Like Button */
+        .like-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .like-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .like-button.liked {
+            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            border-color: #ffd700;
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.5),
+                0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .like-button.liked svg {
+            fill: #fff;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .like-button svg {
+            width: 22px;
+            height: 22px;
+            fill: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .like-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Responsive */
+        @media (max-width: 560px) {
+            .card {
+                width: 90%;
+                max-width: 450px;
+                padding: 24px;
+            }
+
+            .card-body {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .card-footer {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+
+    <!-- Glassmorphism Card -->
+    <div class="card">
+        <!-- Header with Name and Globe Icon -->
+        <div class="card-header">
+            <div class="name">Abolfazl Ghasemi</div>
+            <div class="globe-icon">🌐</div>
+        </div>
+
+        <!-- Body with Profile Photo and Description -->
+        <div class="card-body">
+            <!-- Profile Photo Placeholder -->
+            <div class="profile-photo">
+                <!-- Using a placeholder image service for portrait -->
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJgiQ9Zy7H_UJr3xijpfBXj1Vhpcl1oabnDQ&s" alt="Abolfazl Ghasemi">
+                <div class="dotted-border"></div>
+            </div>
+
+            <!-- Description -->
+            <p class="description">
+                This page belongs to Abolfazl Ghasemi and has been created as a personal profile.
+            </p>
+        </div>
+
+        <!-- Footer with Contact Icons and Like Button -->
+        <div class="card-footer">
+            <!-- Contact Icons -->
+            <div class="contact-icons">
+                <!-- Telegram Icon -->
+                <a href="https://t.me/Dark_5G" class="contact-icon" title="Telegram">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.696.064-1.225-.46-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Like Button moved to right -->
+            <div style="margin-left: auto;">
+                <div class="like-button" id="likeButton" title="Like">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Like button functionality
+        const likeButton = document.getElementById('likeButton');
+        
+        likeButton.addEventListener('click', function() {
+            this.classList.toggle('liked');
+        });
+    </script>
+</body>
+</html>
